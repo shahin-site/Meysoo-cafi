@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meysoo cafe - منو جدید</title>
+<style>
+body {
+    font-family: sans-serif;
+    background-image: url('images/background.jpg'); /* تصویر جدید */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    color: #f5f5f5;
+    background-color: #111;
+}
+
+/* حذف استایل‌های مربوط به ویدیو */
+/* #bg-video { ... } را حذف کنید */
+
+/* لایه تیره برای خوانایی بهتر متن */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* تنظیم ریسپانسیو برای موبایل */
+@media (max-width: 900px) {
+    body {
+        background-size: 85% auto;  /* از 70% به 85% تغییر می‌دهیم */
+        background-position: center top;
+    }
+}
+@media (max-width: 480px) {
+    body {
+        background-size:
+         cover; /* روی موبایل تصویر را کامل بپوشاند تا ظاهر بهتر شود */
+        background-position: center;
+    }
+}
+header {
+    background: rgba(25, 20, 20, 0.85);
+    color: #f8f6f6;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+.section {
+    margin: 25px auto;
+    width: 90%;
+    max-width: 650px;
+    background: rgba(20, 20, 20, 0.75);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+.section h2 {
+    border-bottom: 2px solid #d4b07a;
+    color: #f2e3b5;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+.item span {
+    color: #f9d67a;
+    font-weight: bold;
+}
+footer {
+    text-align: center;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 16px;
+}
+.coffee-poem {
+    text-align: center; /* وسط‌چین می‌کند */
+    direction: rtl;     /* جهت فارسی را حفظ می‌کند */
+    margin: 20px auto;
+    max-width: 650px;
+    color: #f2e3b5;
+    font-size: 18px;
+}
+.coffee-poem p {
+    margin: 6px 0;
+}
+
+/* social box - now at bottom center */
+.social-fixed {
+    position: relative;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    max-width: 650px;
+    padding: 0 15px;
+}
+
+/* title above icons */
+.social-fixed .social-title {
+    color: #fbc77f;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    text-align: center;
+}
+
+/* each row */
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.45);
+    padding: 8px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    min-width: 220px;
+}
+
+/* icon size */
+.social-item .icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* label text (e.g. "واتساپ:") */
+.social-item .label {
+    font-size: 20px;
+}
+
+/* rounded pill for number / handle */
+.social-item .pill {
+    margin-left: auto;
+    background: #fff;
+    color: #111;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.06);
+    font-size: 14px;
+}
+
+/* whatsapp color accent */
+.social-item.whatsapp .pill { color:#111; background: #eafaf1; }
+.social-item.instagram .pill { background:#fff4e8; }
+
+/* responsive */
+@media (max-width: 420px) {
+    .social-fixed { left: 8px; top: 8px; }
+    .social-item { min-width: 180px; padding:6px 8px; gap:8px; }
+    .social-item .pill { padding:5px 8px; font-size:13px; }
+}
+
+/* credit style */
+.site-credit {
+    position: fixed;
+    left: 12px;
+    bottom: 10px;
+    z-index: 10000;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    background: rgba(0,0,0,0.35);
+    padding: 6px 8px;
+    border-radius: 8px;
+    direction: ltr;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* موبایل */
+@media (max-width: 420px) {
+    .site-credit { left: 8px; bottom: 8px; font-size: 11px; padding:4px 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- اگر می‌خواهی هنگام فعال بودن حالت صرفه‌جویی یا ارتباط ضعیف ویدیو غیرفعال شود -->
+<script>
+(function(){
+    const v = document.getElementById('bg-video');
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+    if(!v) return;
+    if (conn.saveData || /2g|slow-2g/.test(conn.effectiveType || '')) {
+        v.parentNode && v.parentNode.removeChild(v); // حذف ویدیو برای صرفه‌جویی
+    }
+})();
+</script>
+
+<header>
+    <h1>☕Meysoo cafe</h1>
+    <p>به مدیریت میثم شهابی</p>
+</header>
+
+<div class="section">
+    <h2>اسپرسو</h2>
+    <div class="item"><div>۸۰-۲۰ ربوستا سینگل</div><span>۵۰</span></div>
+    <div class="item"><div>۸۰-۲۰ ربوستا دبل</div><span>۶۰</span></div>
+    <div class="item"><div>دوپیو (۱۰۰٪ عربیکا) سینگل</div><span>۷۰</span></div>
+    <div class="item"><div>دوپیو (۱۰۰٪ عربیکا) دبل</div><span>۹۰</span></div>
+    <div class="item"><div>ایکوی (۵۰-۵۰) سینگل</div><span>۶۰</span></div>
+    <div class="item"><div>ایکوی (۵۰-۵۰) دبل</div><span>۷۰</span></div>
+        <div class="item"><div>۲۰هزار تومان به قیمت قهوه انتخابی اضافه خواهد شد(آمریکانو)</div><span></span></div>
+</div>
+
+<div class="section">
+    <h2>شیرو قهوه گرم و سرد</h2>
+    <div class="item"><div>دالگونا</div><span>۱۳۰</span></div>
+    <div class="item"><div>کاپوچینو</div><span>۱۳۰</span></div>
+    <div class="item"><div>لاته</div><span>۱۳۰</span></div>
+    <div class="item"><div>لاته نوتلا</div><span>۱۹۰</span></div>
+    <div class="item"><div>لاته کارامل / وانیل / نارگیل / فندق / کوکی / دارچین / موکا</div><span>۱۶۰</span></div>
+</div>
+
+<div class="section">
+    <h2>نوشیدنی گرم</h2>
+    <div class="item"><div>هات چاکلت</div><span>۱۵۰</span></div>
+    <div class="item"><div>هات پسته</div><span>۱۸۰</span></div>
+    <div class="item"><div>هات پسته زعفران</div><span>۲۰۰</span></div>
+    <div class="item"><div>هات پسته شکلات</div><span>۲۰۰</span></div>
+    <div class="item"><div>ماسالا / کَرَک / شیرکاکائو</div><span>۱۳۰</span></div>
+</div>
+
+<div class="section">
+    <h2>پیتزا</h2>
+    <div class="item"><div>مِیسو</div><span>۴۹۹</span></div>
+    <div class="item"><div>سیر و استیک / رست بیف</div><span>۵۲۹</span></div>
+    <div class="item"><div>چیکن پستو</div><span>۴۴۹</span></div>
+    <div class="item"><div>میکس</div><span>۲۶۹-۳۴۹-۴۲۹</span></div>
+    <div class="item"><div>گوشت و قارچ</div><span>۲۵۹-۳۳۹-۴۱۹</span></div>
+    <div class="item"><div>مرغ و قارچ</div><span>۲۴۹-۳۲۹-۴۰۹</span></div>
+    <div class="item"><div>پپرونی</div><span>۲۱۹-۲۸۹-۳۶۹</span></div>
+    <div class="item"><div>کلاسیک</div><span>۲۲۹-۲۸۹-۳۳۹</span></div>
+    <div class="item"><div>مارگاریتا</div><span>۳۱۹</span></div>
+    <div class="item"><div>سبزیجات</div><span>۱۵۹-۲۱۹-۲۹۹</span></div>
+    <div class="item"><div>نان سیر</div><span>۲۴۹</span></div>
+</div>
+
+<div class="section">
+    <h2>برگر</h2>
+    <div class="item"><div>مِیسو</div><span>۳۷۰</span></div>
+    <div class="item"><div>دابل چیزبرگر</div><span>۳۵۰</span></div>
+    <div class="item"><div>دابل برگر</div><span>۳۱۰</span></div>
+    <div class="item"><div>ماشروم برگر</div><span>۳۰۰</span></div>
+    <div class="item"><div>رویال برگر</div><span>۲۹۰</span></div>
+    <div class="item"><div>چیز برگر</div><span>۲۷۰</span></div>
+    <div class="item"><div>چیکن فرایز</div><span>۲۵۰</span></div>
+    <div class="item"><div>کلاسیک برگر</div><span>۲۳۰</span></div>
+</div>
+
+<div class="section">
+    <h2>ساندویچ</h2>
+    <div class="item"><div>چیزچیکن</div><span>۲۵۰</span></div>
+    <div class="item"><div>همبرگر یا هات‌داگ قارچ و پنیر</div><span>۲۳۰</span></div>
+    <div class="item"><div>خوراک بندری</div><span>۲۰۰</span></div>
+    <div class="item"><div>همبرگر</div><span>۱۷۰</span></div>
+    <div class="item"><div>هات داگ</div><span>۱۷۰</span></div>
+</div>
+
+<div class="section">
+    <h2>سوخاری</h2>
+    <div class="item"><div>فیله سوخاری</div><span>۴۰۰</span></div>
+    <div class="item"><div>کتف و بال سوخاری</div><span>۳۷۰</span></div>
+    <div class="item"><div>سیب دیپ / آلفردو / ویژه</div><span>۳۰۰</span></div>
+    <div class="item"><div>سیب قارچ و پنیر</div><span>۲۸۰</span></div>
+    <div class="item"><div>چیپس و پنیر</div><span>۲۵۰</span></div>
+    <div class="item"><div>سیب زمینی کلاسیک</div><span>۱۷۰</span></div>
+    <div class="item"><div>سیب اورجین</div><span>۱۵۰</span></div>
+</div>
+
+<div class="section">
+    <h2>پاستا</h2>
+    <div class="item"><div>بلونز / چیکن پستو</div><span>۳۳۰</span></div>
+    <div class="item"><div>چیکن آلفردو</div><span>۲۸۰</span></div>
+    <div class="item"><div>چیکن رژیمی</div><span>۲۶۰</span></div>
+    <div class="item"><div>آلفردو</div><span>۲۰۰</span></div>
+</div>
+
+<div class="section">
+    <h2>سالاد</h2>
+    <div class="item"><div>سزار سوخاری / گریل</div><span>۳۰۰</span></div>
+    <div class="item"><div>سالاد پاستا</div><span>۲۵۰</span></div>
+    <div class="item"><div>اندونزی</div><span>۲۰۰</span></div>
+    <div class="item"><div>فصل</div><span>۱۷۰</span></div>
+</div>
+
+<div class="section">
+    <h2>شیک و فراپه</h2>
+    <div class="item"><div>شکلات توت فرنگی، لوتوس، اورئو، نوتلا، کوکی، موکا، کارامل، فندق، موز شکلات، نسکافه، موز و وانیل، موز و بادام زمینی، اسپرسو وانیل</div><span>۱۸۰</span></div>
+    <div class="item"><div>شیر موز</div><span>۱۴۰</span></div>
+    <p style="color:#fbc77f;">برای شیک‌ها مبلغ ۵۰ هزار تومان به قیمت‌ها اضافه خواهد شد</p>
+</div>
+
+<div class="section">
+    <h2>صبحانه و عصرانه</h2>
+    <div class="item"><div>املت قارچ و پنیر</div><span>۲۵۰</span></div>
+    <div class="item"><div>املت خرما / سوسیس تخم‌مرغ</div><span>۱۸۰</span></div>
+    <div class="item"><div>املت</div><span>۱۵۰</span></div>
+    <div class="item"><div>نیمرو / لوبیا / عدسی</div><span>۱۰۰</span></div>
+    <div class="item"><div>اسنک</div><span>۱۵۰</span></div>
+</div>
+
+<div class="section">
+    <h2>چای، دمنوش و چیت‌میل</h2>
+    <div class="item"><div>موز نوتلا / موز و کره / موز شکلات / موز و گردو / کره و عسل / دمنوش</div><span>۱۸۰</span></div>
+    <div class="item"><div>چای</div><span>۴۰</span></div>
+</div>
+
+<div class="section">
+    <h2>پک باشگاهی و رژیمی</h2>
+    <div class="item"><div>پک کامل</div><span>۳۵۰</span></div>
+    <div class="item"><div>مرغ و تخم مرغ / مرغ و سیب‌زمینی</div><span>۳۰۰</span></div>
+    <div class="item"><div>تخم مرغ و سیب‌زمینی</div><span>۲۰۰</span></div>
+    <div class="item"><div>سیب‌زمینی</div><span>۱۵۰</span></div>
+</div>
+<div class="coffee-poem">
+    <p>قهوه می‌نوشم،</p>
+    <p>تلخی‌اش بیدارم می‌کند،</p>
+    <p>عطرش عاشقم.</p>
+</div>
+
+<!-- social links moved here, before footer -->
+<div class="social-fixed">
+    <p class="social-title">ما را در شبکه‌های اجتماعی دنبال کنید:</p>
+
+    <a class="social-item whatsapp" href="https://wa.me/989216432531" target="_blank" rel="noopener">
+        <span class="icon">
+            <!-- WhatsApp SVG -->
+            <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.37 0 .02 5.37.02 12c0 2.11.55 4.07 1.6 5.81L0 24l6.44-1.69A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.2-3.48-8.52z"/>
+                <path d="M17.05 14.27c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.62.14s-.71.88-.87 1.06c-.16.18-.33.2-.61.07-.27-.14-1.13-.42-2.15-1.33-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.56.12-.12.27-.33.4-.5.13-.17.17-.28.26-.46.09-.18.04-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47-.16 0-.35-.01-.53-.01s-.5.07-.76.35c-.26.28-1 .97-1 2.37 0 1.4 1.03 2.76 1.17 2.95.14.18 2.02 3.09 4.9 4.32 2.88 1.23 2.88.82 3.4.77.52-.05 1.69-.69 1.93-1.37.24-.69.24-1.28.17-1.4-.07-.12-.25-.18-.52-.32z"/>
+            </svg>
+        </span>
+        <span class="label">واتساپ:</span>
+        <span class="pill">09216432531</span>
+    </a>
+
+    <a class="social-item instagram" href="https://www.instagram.com/meysoo_cafe" target="_blank" rel="noopener">
+        <span class="icon">
+            <!-- Instagram SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="#F25E6A"/>
+                <circle cx="12" cy="12" r="4" fill="#fff"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/>
+            </svg>
+        </span>
+        <span class="label">اینستاگرام:</span>
+        <span class="pill">@meysoo_cafe</span>
+    </a>
+
+    <a class="social-item map" href="https://maps.app.goo.gl/fyk7WWHJxTTrKktW7" target="_blank" rel="noopener">
+        <span class="icon">
+            <!-- Google Maps pin SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="22" height="22">
+                <path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+            </svg>
+        </span>
+        <span class="label">مکان:</span>
+        <span class="pill">مشاهده</span>
+    </a>
+</div>
+<footer>
+    <!-- footer content -->
+</footer>
+
+<!-- اضافه کردن اسکریپت تبدیل اعداد فارسی به انگلیسی -->
+<script>
+(function(){
+    const persian = '۰۱۲۳۴۵۶۷۸۹';
+    const arabic = '٠١٢٣٤٥٦٧٨٩';
+    function replaceDigits(text){
+        return text.replace(/[۰-۹٠-٩]/g, ch => {
+            const p = persian.indexOf(ch);
+            if (p !== -1) return p;
+            const a = arabic.indexOf(ch);
+            if (a !== -1) return a;
+            return ch;
+        });
+    }
+
+    // تبدیل اعداد در spanهای قیمت (.item span)
+    document.querySelectorAll('.item span').forEach(el => {
+        el.textContent = replaceDigits(el.textContent);
+    });
+
+    // اگر پاره‌ای متن‌ها (مثلاً توضیح قیمت) شامل تومان یا اعداد فارسی باشند تبدیل کن
+    document.querySelectorAll('p').forEach(el => {
+        if (/[۰-۹٠-٩]/.test(el.textContent) || el.textContent.includes('تومان')) {
+            el.textContent = replaceDigits(el.textContent);
+        }
+    });
+
+    // همچنین تبدیل در .pill (برای اطمینان، در صورتیکه شماره / مقادیر فارسی باشد)
+    document.querySelectorAll('.pill').forEach(el => {
+        if (/[۰-۹٠-٩]/.test(el.textContent)) {
+            el.textContent = replaceDigits(el.textContent);
+        }
+    });
+})();
+</script>
+
+<div class="site-credit">Designed by shahinbakhshi</div>
+
+</body>
+</html>
